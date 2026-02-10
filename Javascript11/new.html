@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Length</title>
+
+    <script type="text/javascript">
+        function show() {
+
+            var str = document.getElementById("t1").value;
+
+            var len = str.length;
+            
+
+            alert("Length of string is: " + len);
+        }
+        function show1() {
+
+            var str = document.getElementById("t1").value;
+
+            var res = str.slice(3, 5);
+            
+
+            alert("Slice is: " + res);
+        }
+    </script>
+</head>
+<body>
+     
+    <center>
+
+    <h2>JavaScript String Length</h2>
+
+    <input type="text" id="t1" placeholder="Enter a string">
+    <br><br>
+
+    <button onclick="show()">Find Length</button>
+    <button onclick="show1()">Slice</button>
+</center>
+</body>
+</html>

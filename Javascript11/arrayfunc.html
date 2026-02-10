@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Array Functions Demo</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #95eaea;
+        }
+
+        .box {
+            width: 400px;
+            background: #fff;
+            padding: 20px;
+            margin: 50px auto;
+            border-radius: 8px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        input[readonly] {
+            background: #eee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <label>Enter Array Elements</label>
+    <input type="text" id="arrayInput" placeholder="e.g. 10,20,30">
+
+    <label>Select Operation</label>
+    <select id="operation" onchange="toggleInputs()">
+        <option value="">-- Select --</option>
+        <option value="push">Push</option>
+        <option value="pop">Pop</option>
+        <option value="shift">Shift</option>
+        <option value="unshift">Unshift</option>
+        <option value="splice">Splice</option>
+        <option value="slice">Slice</option>
+        <option value="reverse">Reverse</option>
+        <option value="sort">Sort</option>
+        <option value="join">Join</option>
+        <option value="length">Length</option>
+    </select>
+
+    <label>Element / Extra Input</label>
+    <input type="text" id="elementBox" placeholder="Enter value or index">
+
+    <button onclick="performOperation()">Perform</button>
+
+    <label>Updated Array</label>
+    <input type="text" id="updatedArray" readonly>
+
+    <label>Removed / Result</label>
+    <input type="text" id="removedElement" readonly>
+
+</div>
+
+<script>
+function toggleInputs() {
+    document.getElementById("elementBox").value = "";
+}
+
+function performOperation() {
+    let arr = document.getElementById("arrayInput").value.split(",");
+    let op = document.getElementById("operation").value;
+    let element = document.getElementById("elementBox").value;
+    let result = "";
+
+    switch (op) {
+        case "push":
+            arr.push(element);
+            break;
+
+        case "pop":
+            result = arr.pop();
+            break;
+
+        case "shift":
+            result = arr.shift();
+            break;
+
+        case "unshift":
+            arr.unshift(element);
+            break;
+
+        case "splice":
+            let parts = element.split(",");
+            result = arr.splice(parts[0], parts[1], parts[2]);
+            break;
+
+        case "slice":
+            let idx = element.split(",");
+            result = arr.slice(idx[0], idx[1]);
+            break;
+
+        case "reverse":
+            arr.reverse();
+            break;
+
+        case "sort":
+            arr.sort();
+            break;
+
+        case "join":
+            result = arr.join(element || "-");
+            break;
+
+        case "length":
+            result = arr.length;
+            break;
+
+        default:
+            alert("Please select an operation");
+            return;
+    }
+
+    document.getElementById("updatedArray").value = arr;
+    document.getElementById("removedElement").value = result;
+}
+</script>
+
+</body>
+</html>

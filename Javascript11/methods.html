@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>String Methods Demo</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+        .box {
+            width: 350px;
+            background: rgb(169, 213, 23);
+            padding: 20px;
+            margin: 100px auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px gray;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+    </style>
+
+    <script>
+        function performOperation() {
+            var str = document.getElementById("inputText").value;
+            var op = document.getElementById("operation").value;
+            var result = "";
+
+            if (op === "length") {
+                result = str.length;
+            }
+            else if (op === "upper") {
+                result = str.toUpperCase();
+            }
+            else if (op === "lower") {
+                result = str.toLowerCase();
+            }
+            else if (op === "trim") {
+                result = str.trim();
+            }
+            else if (op === "charAt") {
+                result = str.charAt(0);
+            }
+            else if (op === "substring") {
+                result = str.substring(0, 4);
+            }
+            else if (op === "replace") {
+                result = str.replace("a", "@");
+            }
+
+            document.getElementById("outputText").value = result;
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="box">
+        <h3>String Methods</h3>
+
+        <input type="text" id="inputText" placeholder="Enter a string">
+
+        <select id="operation" onchange="performOperation()">
+            <option value="">Select Operation</option>
+            <option value="length">Length</option>
+            <option value="upper">To Upper Case</option>
+            <option value="lower">To Lower Case</option>
+            <option value="trim">Trim</option>
+            <option value="charAt">Char At (0)</option>
+            <option value="substring">Substring (0-4)</option>
+            <option value="replace">Replace a with @</option>
+        </select>
+
+        <input type="text" id="outputText" placeholder="Output" readonly>
+    </div>
+
+</body>
+</html>

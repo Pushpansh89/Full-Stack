@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Survey Form</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f2f2f2;
+        }
+
+        .form-container {
+            width: 720px;
+            border: 3px solid #4ca504;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            margin-top: 8px;
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            font-weight: normal;
+            display: block;
+            margin-top: 5px;
+        }
+
+        textarea {
+            resize: none;
+            height: 70px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #43a047;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2>Survey Form</h2>
+
+    <form>
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Enter your name">
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="Enter your email">
+
+        <label for="age">Age</label>
+        <input id="age" type="number" placeholder="Enter your age">
+
+        <label>Which option best describes you?</label>
+        <select>
+            <option>Student</option>
+            <option>Intern</option>
+            <option>Professional</option>
+            <option>Other</option>
+        </select>
+
+        <label>Would you recommend GeeksforGeeks to a friend?</label>
+        <div class="radio-group">
+            <label><input type="radio" name="recommend"> Yes</label>
+            <label><input type="radio" name="recommend"> No</label>
+            <label><input type="radio" name="recommend"> Maybe</label>
+        </div>
+
+        <label>Languages and Frameworks known (check all that apply)</label>
+        <div class="checkbox-group">
+            <label><input type="checkbox"> C</label>
+            <label><input type="checkbox"> C++</label>
+            <label><input type="checkbox"> C#</label>
+            <label><input type="checkbox"> Java</label>
+            <label><input type="checkbox"> Python</label>
+            <label><input type="checkbox"> JavaScript</label>
+            <label><input type="checkbox"> React</label>
+            <label><input type="checkbox"> Angular</label>
+            <label><input type="checkbox"> Django</label>
+            <label><input type="checkbox"> Spring</label>
+        </div>
+
+        <label>Any comments or suggestions</label>
+        <textarea placeholder="Enter your comment here"></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>
